@@ -1,0 +1,57 @@
+/* File: main.css */
+/* Fungsi: Styling global + import font + class utility yang dipakai berulang */
+
+/* Import font Inter dari Google Fonts — HARUS di atas sebelum @import lain */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@import "tailwindcss";
+
+/* Tailwind v4: referensikan config JS agar warna & font custom terbaca */
+@config "../../tailwind.config.js";
+
+@layer base {
+  body {
+    @apply bg-white text-biru-navy-800 font-sans antialiased;
+  }
+  /* Semua heading default navy */
+  h1, h2, h3, h4 {
+    @apply text-biru-navy-700;
+  }
+}
+
+@layer utilities {
+  /* Padding section standar */
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+  /* Container lebar standar */
+  .container-standar {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  /* Garis aksen pendek di bawah judul section */
+  .garis-aksen {
+    @apply block w-10 h-[3px] bg-biru-navy-700 rounded-full mt-2 mb-4;
+  }
+  /* Card standar */
+  .card-standar {
+    @apply bg-white rounded-xl border border-gray-100 shadow-sm;
+  }
+  /* Background section alternate */
+  .bg-section-abu {
+    @apply bg-permukaan;
+  }
+}
+
+@layer components {
+  /* Animasi scroll — elemen awalnya tidak terlihat */
+  .animasi-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  /* Saat elemen masuk viewport, tambahkan class ini */
+  .animasi-scroll.terlihat {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
