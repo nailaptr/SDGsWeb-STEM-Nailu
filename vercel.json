@@ -1,0 +1,6 @@
+{
+  "buildCommand": "cd sdgs-indonesia && npm install && npm run build",
+  "outputDirectory": "sdgs-indonesia/dist",
+  "installCommand": "cd sdgs-indonesia && npm install",
+  "framework": "vite"
+}
